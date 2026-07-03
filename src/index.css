@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    scroll-behavior: smooth;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: #2e8dff;
+    color: #fff;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-ink;
+    text-wrap: balance;
+  }
+
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-container px-5 sm:px-6 lg:px-8;
+  }
+
+  /* Small uppercase technical kicker/eyebrow label */
+  .kicker {
+    @apply font-mono text-[12px] font-medium uppercase tracking-[0.18em] text-blue;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-sans font-bold
+           transition-all duration-200 focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-blue focus-visible:ring-offset-2;
+  }
+  .btn-primary {
+    @apply btn bg-blue-600 text-white px-6 py-3.5 shadow-blue hover:bg-blue-700
+           hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-dark {
+    @apply btn bg-ink text-white px-6 py-3.5 hover:bg-charcoal hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-white text-ink px-6 py-3.5 hover:border-ink/30 hover:bg-mist;
+  }
+
+  .card {
+    @apply rounded-xl2 border border-line bg-white shadow-card;
+  }
+
+  /* Blue marker underline behind key hero words */
+  .marker {
+    background: linear-gradient(transparent 62%, rgba(46, 141, 255, 0.22) 62%);
+    padding-inline: 0.05em;
+  }
+}
